@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatbot Gemini</title>
+  <link rel="stylesheet" href="chatbox.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Particle background -->
+  <div id="particles-js"></div>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script src="app.js"></script>
+
+  <!-- Navigation -->
+  <div class="navigation">
+    <ul>
+      <li id="home"><a href="home.html"><i class="fas fa-home"></i> Home</a></li>
+      <li id="notes"><a href="notes.html"><i class="fas fa-sticky-note"></i> Notes</a></li>
+      <li id="clock"><a href="clock.html"><i class="fas fa-clock"></i> Clock</a></li>
+      <li id="calendar"><a href="calendar.html"><i class="fas fa-calendar-alt"></i> Calendar</a></li>
+      <li id="weather"><a href="weather.html"><i class="fas fa-cloud-sun"></i> Weather</a></li>
+      <li id="chat"><a href="chat.html"><i class="fas fa-robot"></i> Chatbot</a></li>
+      <li id="lang"><a href="#"><i class="fas fa-globe"></i> 日本語 / English</a></li>
+
+    </ul>
+  </div>
+
+  <!-- Chatbox -->
+  <div class="chat-container glass">
+    <h1>🤖 Chatbot Gemini</h1>
+    <div id="chatbox"></div>
+
+    <div id="inputArea">
+      <input type="text" id="userInput" placeholder="Nhập tin nhắn...">
+      <button onclick="sendMessage()">Gửi</button>
+    </div>
+  </div>
+
+
+  <script src="chatbox.js"></script>
+</body>
+</html>

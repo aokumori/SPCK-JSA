@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes App</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="notes">
+  <div id="particles-js"></div>
+
+  <!-- Add Note Modal -->
+  <div class="note-modal" id="note-modal">
+    <div class="note-modal-content">
+      <h3 id="modal-title">Add Notes</h3>
+      <input type="text" id="note-title" placeholder="Enter title..." />
+      <textarea id="note-content" placeholder="Enter content..."></textarea>
+      <div class="modal-actions">
+        <button class="cancel-btn" id="cancel-btn">Cancel</button>
+        <button class="confirm-btn" id="confirm-btn">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="navigation">
+    <ul>
+      <li id="home"><a href="home.html"><i class="fas fa-home"></i> Home</a></li>
+      <li id="notes"><a href="notes.html"><i class="fas fa-sticky-note"></i> Notes</a></li>
+      <li id="clock"><a href="clock.html"><i class="fas fa-clock"></i> Clock</a></li>
+      <li id="calendar"><a href="calendar.html"><i class="fas fa-calendar-alt"></i> Calendar</a></li>
+      <li id="weather"><a href="weather.html"><i class="fas fa-cloud-sun"></i> Weather</a></li>
+      <li id="chat"><a href="chat.html"><i class="fas fa-robot"></i> Chatbot</a></li>
+      <li id="lang"><a href="#"><i class="fas fa-globe"></i> 日本語 / English</a></li>
+
+    </ul>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="container notes-container">
+      <h2 id="notes-title">Notes</h2>
+
+      <!-- Toolbar -->
+      <div class="note-toolbar">
+        <button class="new-note-btn" id="new-note-btn">
+          <i class="fas fa-plus"></i> New Note
+        </button>
+      </div>
+
+      <!-- Notes grid -->
+      <div class="note-icons">
+        <div class="note-card">
+          <h4 id="card1-title">Welcome to Note Master!</h4>
+          <p id="card1-text">Your productivity starts here.</p>
+        </div>
+        <div class="note-card">
+          <h4 id="card2-title">Click "New Note"</h4>
+          <p id="card2-text">To keep your plans organized</p>
+        </div>
+        <div class="note-card">
+          <h4 id="card3-title">Your own TODO List</h4>
+          <p id="card3-text">Check emails, prepare materials, meetings</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footerparagraph">
+      <h2 id="footer-app">Note Master</h2>
+      <h2 id="footer-slogan">Take notes your way!</h2>
+      <h4>Powered by <a href="https://www.example.com/">Note Master</a></h4>
+    </div>
+
+    <div class="footerparagraph">
+      <h2 id="footer-follow">Follow us!</h2>
+      <h2 id="footer-fb">On Facebook</h2>
+      <i class="fa-brands fa-facebook" style="color: #ffffff;"></i>
+      <i class="fa-brands fa-instagram" style="color: #ffffff;"></i>
+    </div>
+
+    <div class="footerparagraph">
+      <h2 id="footer-contact">Contact us</h2>
+      <h2 id="footer-email">Email: adventure@gmail.com</h2>
+      <h2 id="footer-phone">Phone number: 090-xxxx-xxxx</h2>
+    </div>
+
+    <div class="footerparagraph">
+      <h2 id="footer-support">We support:</h2>
+      <h2 id="footer-pay1">Paypal</h2>
+      <h2 id="footer-pay2">VNPAY</h2>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="particles.js"></script>
+  <script src="app.js"></script>
+  <script src="notes.js"></script>
+  <script src="language2.js"></script>
+  <script src="language.js"></script>
+</body>
+</html>

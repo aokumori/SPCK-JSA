@@ -1,0 +1,42 @@
+
+.switch {
+    background-image: url('off_bg.svg');
+    background-color: #252525;
+    background-size: cover;
+    width: 100px;    
+    height:37px;    
+    border-radius: 37px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.5s;
+}
+
+.switch.on {
+    background-image: url('on_bg.svg');
+    background-color: #3F83ED;
+}
+
+.switch .slider {
+    background-color: #9C9C9C;
+    background-image: url('spots.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 100%;
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    left: 60px;
+    pointer-events: none;
+    transition: all 0.5s;
+
+}
+
+.switch.on .slider {
+    left: 10px;
+    background-image: none;
+    background-color: #EDCB52;
+
+}

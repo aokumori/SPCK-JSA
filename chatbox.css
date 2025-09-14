@@ -1,0 +1,140 @@
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  font-family: 'Courier New', Courier, monospace;
+  background-color: aliceblue;
+  color: rgb(103, 109, 124);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Particle background */
+#particles-js {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: aliceblue;
+}
+
+/* NAVIGATION */
+.navigation ul {
+  top: 0;
+  width: 90vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+  list-style: none;
+}
+.navigation ul li {
+  gap: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+  width: 20vw;
+  background-color: aliceblue;
+}
+.navigation ul li a,
+.navigation ul li i,
+.navigation ul li button {
+  text-decoration: none;
+  color: rgb(103, 109, 124);
+  font-weight: bold;
+}
+.navigation ul li:hover {
+  background-color: rgb(103, 109, 124);
+}
+.navigation ul li:hover a,
+.navigation ul li:hover i,
+.navigation ul li:hover button {
+  color: aliceblue;
+}
+
+/* CHAT CONTAINER */
+.chat-container {
+  width: 90vw;
+  max-width: 700px;
+  margin: 60px auto;
+  padding: 20px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(103, 109, 124, 0.3);
+  box-shadow: 0 8px 24px rgba(11,30,60,0.1);
+}
+
+/* CHATBOX */
+#chatbox {
+  width: 100%;
+  height: 400px;
+  margin: 20px auto;
+  border-radius: 12px;
+  padding: 15px;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(103, 109, 124, 0.2);
+}
+.user { color: #103c8f; font-weight: bold; margin: 6px 0; }
+.bot { color: #0a8f28; font-weight: bold; margin: 6px 0; }
+
+/* INPUT */
+#inputArea {
+  display: flex;
+  margin-top: 10px;
+}
+#inputArea input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px 0 0 8px;
+  border: 1px solid rgba(103, 109, 124, 0.4);
+}
+#inputArea button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 0 8px 8px 0;
+  background-color: rgb(103, 109, 124);
+  color: aliceblue;
+  font-weight: bold;
+  cursor: pointer;
+}
+#inputArea button:hover {
+  background-color: aliceblue;
+  color: rgb(103, 109, 124);
+  border: 1px solid rgb(103, 109, 124);
+}
+
+/* FOOTER */
+.footer {
+  width: 90vw;
+  margin: auto auto 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: aliceblue;
+  flex-wrap: wrap;
+  padding: 20px;
+  gap: 20px;
+}
+.footerparagraph {
+  flex: 1;
+  min-width: 200px;
+  color: rgb(103, 109, 124);
+}
+.footerparagraph h2, .footerparagraph h4 {
+  margin: 6px 0;
+  font-weight: bold;
+}
+.footerparagraph a {
+  color: rgb(103, 109, 124);
+  text-decoration: none;
+  font-weight: bold;
+}
+.footer i {
+  font-size: 22px;
+  margin-right: 10px;
+}

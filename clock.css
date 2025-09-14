@@ -1,0 +1,204 @@
+.clock-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 40px auto;
+
+
+}
+
+.clock {
+  width: 600px;
+  height: 600px;
+  border: 20px solid rgba(44, 62, 80); /* semi-transparent border */
+  border-radius: 50%;
+  background: rgba(236, 240, 241, 0.05);     /* transparent white */
+  backdrop-filter: blur(5px);              /* blur background */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+
+.hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.hour-hand {
+  height: 140px;
+  width: 8px;
+  background: #2c3e50;
+  margin-left: -4px;
+}
+
+.minute-hand {
+  height: 200px;
+  width: 6px;
+  background: #34495e;
+  margin-left: -3px;
+}
+
+.second-hand {
+  height: 240px;
+  width: 2px;
+  background: #e74c3c;
+  margin-left: -1px;
+}
+
+.center-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  background: #e74c3c;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.number {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  font-weight: bold;
+  color: #2c3e50;
+  font-size: 26px;
+}
+/* Đặt body thành flexbox để căn giữa clock + footer */
+body.clock-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* chiếm hết chiều cao màn hình */
+  margin: 0;
+}
+
+/* Nội dung chính (clock-container) chiếm khoảng trống còn lại */
+.clock-container {
+  position: relative;
+  height: 200hv;
+  flex: 1; /* đẩy footer xuống đáy */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* căn giữa theo chiều dọc */
+  align-items: center;     /* căn giữa theo chiều ngang */
+}
+
+/* Footer luôn dính đáy */
+.footer {
+  margin-top:200px;
+  background: #0b2656;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  display: flex;
+  justify-content: space-around;
+  height:200px;
+}
+
+.number div {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.clock-container.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.number1 { transform: rotate(30deg); }
+.number2 { transform: rotate(60deg); }
+.number3 { transform: rotate(90deg); }
+.number4 { transform: rotate(120deg); }
+.number5 { transform: rotate(150deg); }
+.number6 { transform: rotate(180deg); }
+.number7 { transform: rotate(210deg); }
+.number8 { transform: rotate(240deg); }
+.number9 { transform: rotate(270deg); }
+.number10 { transform: rotate(300deg); }
+.number11 { transform: rotate(330deg); }
+.number12 { transform: rotate(360deg); }
+
+.number div span { display: inline-block; }
+
+.number1 span { transform: rotate(-30deg); }
+.number2 span { transform: rotate(-60deg); }
+.number3 span { transform: rotate(-90deg); }
+.number4 span { transform: rotate(-120deg); }
+.number5 span { transform: rotate(-150deg); }
+.number6 span { transform: rotate(-180deg); }
+.number7 span { transform: rotate(-210deg); }
+.number8 span { transform: rotate(-240deg); }
+.number9 span { transform: rotate(-270deg); }
+.number10 span { transform: rotate(-300deg); }
+.number11 span { transform: rotate(-330deg); }
+.number12 span { transform: rotate(0deg); }
+
+/* .marker { position: absolute; width: 100%; height: 100%; }
+.marker div {
+  position: absolute;
+  width: 5px;
+  height: 15px;
+  background: #2c3e50;
+  left: 50%;
+  margin-left: -2.5px;
+} */
+/* .marker1 { transform: rotate(30deg); }
+.marker2 { transform: rotate(60deg); }
+.marker3 { transform: rotate(90deg); }
+.marker4 { transform: rotate(120deg); }
+.marker5 { transform: rotate(150deg); }
+.marker6 { transform: rotate(180deg); }
+.marker7 { transform: rotate(210deg); }
+.marker8 { transform: rotate(240deg); }
+.marker9 { transform: rotate(270deg); }
+.marker10 { transform: rotate(300deg); }
+.marker11 { transform: rotate(330deg); } */
+
+.digital {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 24px;
+  color: #2c3e50;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.label-middle{
+    font-size: 20px;
+}
+.mode-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: #0b2658;
+}
+.mode-selector button {
+  width: 72px;
+  height: 56px;
+  border-radius: 6px;
+  border: 1px solid rgba(135,172,202,0.00);
+  background: rgba(255,255,255,0);
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+  font-size: 20px;
+}
+
+.mode-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0px;
+  gap: 12px;
+}
+.mode-container {
+  margin-top: 90px;
+  margin-bottom: 20px;
+  margin-left: auto;
+  margin-right: auto;
+}

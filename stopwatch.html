@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stopwatch with Lap Timer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sw-wrapper">
+    <div class="sw-header">
+      <h1>Stopwatch with Lap Timer</h1>
+      <p>Record your time with precision</p>
+    </div>
+    
+    <div class="sw-body">
+      <div class="sw-display" id="sw-display">00:00:00.000</div>
+      
+      <div class="sw-controls">
+        <button class="sw-btn sw-btn-start" id="sw-start">Start</button>
+        <button class="sw-btn sw-btn-stop" id="sw-stop" disabled>Stop</button>
+        <button class="sw-btn sw-btn-lap" id="sw-lap" disabled>Lap</button>
+        <button class="sw-btn sw-btn-reset" id="sw-reset">Reset</button>
+      </div>
+      
+      <div class="sw-laps-container">
+        <div class="sw-laps-title">Lap Times</div>
+        <div id="sw-laps"></div>
+      </div>
+    </div>
+    
+    <div class="sw-footer">
+      Click "Lap" to record current time | Click <strong>×</strong> to delete a lap
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

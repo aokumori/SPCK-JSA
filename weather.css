@@ -1,0 +1,136 @@
+/* RESET */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  font-family: 'Poppins', sans-serif;
+  color: #0b2658;
+  background-color: #f6faff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Particle background */
+#particles-js {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Navigation (copy style từ calendar.css) */
+.navigation {
+  position: relative;
+  z-index: 10;
+}
+.navigation ul {
+  width: 90vw;
+  display: flex;
+  margin: auto;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+}
+.navigation ul li {
+  font-family: 'Courier New', Courier, monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+  width: 20vw;
+  background-color: aliceblue;
+  transition: background-color 0.3s ease;
+}
+.navigation ul li a {
+  text-decoration: none;
+  color: rgb(103, 109, 124);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.navigation ul li i { color: rgb(103, 109, 124); }
+.navigation ul li:hover {
+  background-color: rgb(103, 109, 124);
+}
+.navigation ul li:hover a,
+.navigation ul li:hover i {
+  color: aliceblue;
+}
+
+/* Weather Container (glass giống calendar) */
+.weather-container {
+  width: 600px;
+  max-width: 95vw;
+  margin: 80px auto;
+  padding: 28px;
+  border-radius: 16px;
+  background-color: rgba(255,255,255,0.08);
+  border: 1px solid rgba(135,172,202,0.08);
+  backdrop-filter: blur(6px);
+  z-index: 1;
+  box-shadow: 0 8px 24px rgba(11,30,60,0.06);
+  text-align: center;
+}
+
+.input-group {
+  margin: 20px 0;
+}
+input {
+  padding: 12px;
+  width: 250px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  font-size: 16px;
+}
+button {
+  padding: 12px 20px;
+  margin-left: 8px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(45deg, #ff9800, #ff5722);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform .2s ease, background .3s ease;
+}
+button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(45deg, #ffa733, #ff7043);
+}
+.glass-box h2 {
+  font-size: 36px;   /* tiêu đề lớn hơn */
+  margin-bottom: 12px;
+  color: #0b2658;
+}
+
+.glass-box p {
+  font-size: 24px;   /* thông tin cũng to */
+  margin: 8px 0;
+}
+.glass-box {
+  margin-top: 100px; /* đẩy xuống thấp hơn nav */
+  position: relative;
+  z-index: 1;
+  margin: 120px auto 40px auto;
+  padding: 20px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.45);
+  border: 1px solid rgba(135,172,202,0.08);
+  backdrop-filter: blur(4px);
+  text-align: left;
+  font-size: 16px;
+}
+
+/* Footer */
+.footer {
+  margin-top: auto;
+  padding: 20px;
+  text-align: center;
+  color: #0b2658;
+  font-size: 14px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(6px);
+}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smooth Analog Clock</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="clock.css">
+  <link rel="stylesheet" href="alarm.css">
+  <link rel="stylesheet" href="stopwatch.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="clock-page">
+  <!-- Background Particles -->
+  <div id="particles-js"></div>
+  <script src="particles.js"></script>
+  <script src="app.js"></script>
+
+  <!-- Navigation -->
+  <div class="navigation">
+    <ul>
+      <li id="home"><a href="home.html"><i class="fas fa-home"></i> Home</a></li>
+      <li id="notes"><a href="notes.html"><i class="fas fa-sticky-note"></i> Notes</a></li>
+      <li id="clock"><a href="clock.html"><i class="fas fa-clock"></i> Clock</a></li>
+      <li id="calendar"><a href="calendar.html"><i class="fas fa-calendar-alt"></i> Calendar</a></li>
+      <li id="weather"><a href="weather.html"><i class="fas fa-cloud-sun"></i> Weather</a></li>
+      <li id="chat"><a href="chat.html"><i class="fas fa-robot"></i> Chatbot</a></li>
+      <li id="lang"><a href="#"><i class="fas fa-globe"></i> 日本語 / English</a></li>
+
+    </ul>
+  </div>
+  <!-- Mode Selector -->
+  <div class="mode-container">
+    <div class="mode-controls">
+      <div class="mode-selector">
+        <button id="mode-up">▲</button>
+        <div class="label-middle" id="mode-label">May</div>
+        <button id="mode-down">▼</button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="widget-container">
+    <!-- Stopwatch Section -->
+    <div class="sw-wrapper">
+      <div class="sw-header">
+        <h1 id="sw-title">Stopwatch with Lap Timer</h1>
+        <p id="sw-desc">Record your time with precision</p>
+      </div>
+      
+      <div class="sw-body">
+        <div class="sw-display" id="sw-display">00:00:00.000</div>
+        
+        <div class="sw-controls">
+          <button type="button" class="sw-btn sw-btn-start" id="sw-start">Start</button>
+          <button type="button" class="sw-btn sw-btn-stop" id="sw-stop" disabled>Stop</button>
+          <button type="button" class="sw-btn sw-btn-lap" id="sw-lap" disabled>Lap</button>
+          <button type="button" class="sw-btn sw-btn-reset" id="sw-reset">Reset</button>
+        </div>
+        
+        <div class="sw-laps-container">
+          <div class="sw-laps-title" id="sw-laps-title">Lap Times</div>
+          <div id="sw-laps"></div>
+        </div>
+      </div>
+      
+      <div class="sw-footer" id="sw-footer">
+        Click "Lap" to record current time | Click <strong>×</strong> to delete a lap
+      </div>
+    </div>
+
+    <!-- Clock -->
+    <div class="clock-container">
+      <div class="clock">
+        <!-- Numbers & Hands -->
+        <div class="number">
+          <div class="number1"><span>1</span></div>
+          <div class="number2"><span>2</span></div>
+          <div class="number3"><span>3</span></div>
+          <div class="number4"><span>4</span></div>
+          <div class="number5"><span>5</span></div>
+          <div class="number6"><span>6</span></div>
+          <div class="number7"><span>7</span></div>
+          <div class="number8"><span>8</span></div>
+          <div class="number9"><span>9</span></div>
+          <div class="number10"><span>10</span></div>
+          <div class="number11"><span>11</span></div>
+          <div class="number12"><span>12</span></div>
+        </div>
+        <div class="marker"></div>
+        <div class="hand hour-hand"></div>
+        <div class="hand minute-hand"></div>
+        <div class="hand second-hand"></div>
+        <div class="center-dot"></div>
+      </div>
+      <div class="digital">00:00:00</div>
+    </div>
+    
+    <!-- Alarm Section -->
+    <div class="alarm-section">
+      <h2 id="alarm-title">Alarm Settings</h2>
+      <form class="alarm-form" id="alarmForm">
+        <!-- Hidden ID for editing -->
+        <input type="hidden" id="alarmId">
+
+        <div class="form-group">
+          <label for="alarmLabel" id="alarm-label">Alarm Label</label>
+          <input type="text" id="alarmLabel" placeholder="Morning Alarm" required>
+        </div>
+        <div class="form-group">
+          <label for="alarmTime" id="alarm-time-label">Alarm Time</label>
+          <div class="time-inputs">
+            <input type="number" id="alarmHour" min="0" max="23" placeholder="HH" required>
+            <input type="number" id="alarmMinute" min="0" max="59" placeholder="MM" required>
+            <input type="number" id="alarmSecond" min="0" max="59" placeholder="SS" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="alarmSound" id="alarm-sound-label">Alarm Sound</label>
+          <select id="alarmSound" required>
+            <option value="classic">Classic Alarm</option>
+            <option value="digital">Digital Beep</option>
+            <option value="chimes">Wind Chimes</option>
+            <option value="nature">Nature Sounds</option>
+            <option value="custom">Custom URL (enter below)</option>
+          </select>
+        </div>
+        <div class="form-group" id="customSoundContainer" style="display:none;">
+          <label for="customSound">Custom Sound URL</label>
+          <input type="text" id="customSound" placeholder="Enter audio URL">
+        </div>
+        <button type="submit" id="saveAlarm">Set Alarm</button>
+      </form>
+
+      <h2 id="your-alarms">Your Alarms</h2>
+      <div class="alarms-list" id="alarmsList">
+        <div class="no-alarms" id="noAlarms">No alarms set</div>
+      </div>
+    </div>
+
+    <!-- Alarm Modal -->
+    <div class="modal" id="alarmModal">
+      <div class="modal-content">
+        <h2 id="alarm-ring">Alarm!</h2>
+        <p id="alarmMessage">It's time!</p>
+        <div class="form-group">
+          <label for="snoozeTime" id="snooze-label">Snooze for (minutes):</label>
+          <select id="snoozeTime">
+            <option value="5">5 minutes</option>
+            <option value="10">10 minutes</option>
+            <option value="15">15 minutes</option>
+            <option value="30">30 minutes</option>
+          </select>
+        </div>
+        <div>
+          <button id="snoozeAlarm">Snooze</button>
+          <button id="dismissAlarm">Dismiss</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footerparagraph">
+      <h2 id="footer-app">Note Master</h2>
+      <h2 id="footer-slogan">Take notes your way!</h2>
+      <h4>Powered by <a href="https://www.example.com/">Note Master</a></h4>
+    </div>
+    <div class="footerparagraph">
+      <h2 id="footer-follow">Follow us!</h2>
+      <i class="fa-brands fa-facebook"></i>
+      <i class="fa-brands fa-instagram"></i>
+    </div>
+    <div class="footerparagraph">
+      <h2 id="footer-contact">Contact us</h2>
+      <h2 id="footer-email">Email: adventure@gmail.com</h2>
+      <h2 id="footer-phone">Phone: 090-xxxx-xxxx</h2>
+    </div>
+    <div class="footerparagraph">
+      <h2 id="footer-support">We support:</h2>
+      <h2 id="footer-pay1">Paypal</h2>
+      <h2 id="footer-pay2">VNPAY</h2>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="language3.js"></script>  
+  <script src="language.js"></script>
+  <script src="clock.js"></script>
+  <script src="alarm.js"></script>
+  <script src="stopwatch.js"></script>
+</body>
+</html>

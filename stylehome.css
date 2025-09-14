@@ -1,0 +1,72 @@
+.navigation ul{
+    top:0px;
+    width:90vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.navigation ul li{
+    gap:10px;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height:50px;
+    width:20vw;
+    background-color: aliceblue;
+    a{
+    text-decoration: none;
+    color: rgb(103, 109, 124);
+    font-weight: 100px}
+    i{
+    color: rgb(103, 109, 124);
+}
+
+
+
+}
+
+
+
+body{
+margin: 0;
+padding: 0;
+height: 100vh;
+background-color: aliceblue;
+}
+
+#particles-js{
+position:fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: -1; /* Make sure it's behind everything */
+height: 100%;
+background: aliceblue
+}
+
+.navigation ul li:hover{
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height:50px;
+    width:20vw;
+    background-color: rgb(103, 109, 124);;
+    
+    a{
+    text-decoration: none;
+    color: aliceblue;
+    font-weight: 100px}
+    i{
+    color:aliceblue
+}
+}
+.content div{
+    margin:auto;
+    height: 300px;
+    width: 95vw;
+    
+    
+}

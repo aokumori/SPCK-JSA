@@ -1,0 +1,213 @@
+/* calendar.css - compact & focused for calendar.html */
+
+/* -------------------------
+   RESET + BASE
+   ------------------------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: 'Poppins', sans-serif;
+  color: #0b2658;
+  background-color: #f6faff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Particles (if used) */
+#particles-js {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* -------------------------
+   NAVIGATION (light, only essentials)
+   ------------------------- */
+/* --- Navigation (original from style.css) --- */
+.navigation {
+  position: relative;
+  z-index: 10;
+}
+
+.navigation ul {
+  top: 0px;
+  width: 90vw;
+  display: flex;
+  margin: auto;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+}
+
+.navigation ul li {
+  gap: 10px;
+  font-family: 'Courier New', Courier, monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+  width: 20vw;
+  background-color: aliceblue;
+  transition: background-color 0.3s ease;
+}
+
+/* Links */
+.navigation ul li a {
+  text-decoration: none;
+  color: rgb(103, 109, 124);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navigation ul li i {
+  color: rgb(103, 109, 124);
+}
+
+/* Language toggle button styled like links */
+.navigation ul li button {
+  all: unset; /* reset default button styles */
+  cursor: pointer;
+  color: rgb(103, 109, 124);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Hover effect */
+.navigation ul li:hover {
+  background-color: rgb(103, 109, 124);
+}
+
+.navigation ul li:hover a,
+.navigation ul li:hover button,
+.navigation ul li:hover i {
+  color: aliceblue;
+}
+
+
+/* -------------------------
+   CALENDAR LAYOUT
+   ------------------------- */
+.calendar-container {
+  width: 900px;
+  max-width: 95vw;
+  margin: 80px auto;
+  padding: 28px;
+  background-color: rgba(255,255,255,0.08);
+  border: 1px solid rgba(135,172,202,0.08);
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+  z-index: 1; /* above particles */
+  box-shadow: 0 8px 24px rgba(11,30,60,0.06);
+  
+}
+
+/* Controls: year & month */
+.calendar-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  gap: 12px;
+}
+.year-selector, .month-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: #0b2658;
+}
+.year-selector button, .month-selector button {
+  width: 36px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid rgba(135,172,202,0.06);
+  background: rgba(255,255,255,0.06);
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+}
+.year-selector button:hover, .month-selector button:hover {
+  transform: translateY(-2px);
+}
+
+/* Weekday header */
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: #0b2658;
+  text-align: center;
+}
+.calendar-weekdays div { padding: 8px 6px; }
+
+/* Calendar grid */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+.calendar-grid div {
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 24px;
+  color: #0b2658;
+  background: rgba(255,255,255,0.45);
+  transition: transform .15s ease, box-shadow .15s ease, border .15s ease;
+}
+.calendar-grid div:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(11,30,60,0.08);
+  cursor: pointer;
+}
+
+/* empty cells (padding placeholders) */
+.calendar-grid .empty-cell {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* regular day cell */
+.calendar-grid .calendar-cell {
+  background: rgba(255,255,255,0.5);
+  border: #0b2658 2px solid;
+  backdrop-filter: blur(4px);
+  transition: transform .15s ease, box-shadow .15s ease, border .15s ease,background .25s ease;
+}
+
+/* highlight today */
+.calendar-grid .today {
+  background: #103c8f;
+  color: #fff;
+  border: 2px solid #0e3b7a;
+  font-weight: 800;
+  
+}
+
+/* small screens: reduce gaps and font-size */
+@media (max-width: 520px) {
+  .calendar-container { margin: 24px 12px; padding: 18px; }
+  .calendar-grid { gap: 6px; }
+  .calendar-grid div { font-size: 14px; }
+  .calendar-weekdays div { font-size: 12px; padding: 6px 4px; }
+}
+
+/* -------------------------
+   tiny accessibility / focus
+   ------------------------- */
+.calendar-grid div:focus {
+  outline: 3px solid rgba(11,60,120,0.12);
+  outline-offset: 3px;
+}
